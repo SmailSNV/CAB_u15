@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الأمل الرياضي · تحت 15</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f3d26">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#f3f1e8;--card:#fff;--ink:#17231c;--mut:#667068;--g:#0f3d26;--g2:#1f7a4d;--y:#f2c230;--r:#b3261e;--line:#dcd9cc}
+@media(prefers-color-scheme:dark){:root{--bg:#101a14;--card:#1a2a21;--ink:#eef2ec;--mut:#9fb0a5;--g:#0a2a1a;--g2:#3fbf80;--line:#2c4034}}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);padding-top:env(safe-area-inset-top,0px)}
+header{background:var(--g);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center}
+header h1{font-size:18px;font-weight:800}
+header small{color:var(--y);font-weight:600}
+main{padding:14px 14px 96px;max-width:720px;margin:auto}
+nav{position:fixed;bottom:0;inset-inline:0;background:var(--g);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:6}
+nav button{flex:1;background:none;border:0;color:#b9d3c4;font:600 12px system-ui;padding:10px 2px}
+nav button.on{color:var(--y);box-shadow:inset 0 3px var(--y)}
+nav b{display:block;font-size:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+h2{font-size:16px;margin:4px 0 10px}
+.mut{color:var(--mut);font-size:13px}
+input,select,textarea{width:100%;font:inherit;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin-bottom:8px}
+label{font-size:13px;color:var(--mut);display:block;margin-bottom:2px}
+button.b{font:600 14px system-ui;padding:9px 14px;border-radius:8px;border:0;background:var(--g2);color:#fff}
+button.b.o{background:none;border:1px solid var(--line);color:var(--ink)}
+button.b.d{background:var(--r)}
+button.b.s{padding:5px 10px;font-size:12px}
+a.b{text-decoration:none;display:inline-block;font:600 12px system-ui;padding:5px 10px;border-radius:8px;border:1px solid var(--g2);color:var(--g2)}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--y);color:#3a2e00}
+.tag.r{background:var(--r);color:#fff}
+.pill{display:inline-block;min-width:34px;text-align:center;font-weight:800;border-radius:6px;padding:2px 6px;background:var(--bg)}
+.score{font-weight:800;font-size:18px;color:var(--g2)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.A{border-inline-start:5px solid var(--g2)}.B{border-inline-start:5px solid var(--y)}
+.sel{display:flex;gap:4px;flex-wrap:wrap}.sel button{width:44px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 14px system-ui}
+.sel button.on{background:var(--g2);color:#fff;border-color:var(--g2)}
+.sel.d button.on{background:var(--y);color:#3a2e00;border-color:var(--y)}
+dialog{border:0;border-radius:12px;padding:16px;width:min(94vw,440px);background:var(--card);color:var(--ink);margin:auto}
+dialog::backdrop{background:#0008}
+.off{opacity:.45}
+.ck{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);margin-bottom:8px}.ck input{width:20px;height:20px;margin:0}
+dialog{max-height:90vh;overflow:auto}
+.av{width:44px;height:44px;border-radius:50%;background:var(--bg) center/cover;display:inline-flex;align-items:center;justify-content:center;font-weight:800;color:var(--g2);border:2px solid var(--line);flex:none}
+.pitch{position:relative;height:440px;border-radius:12px;background:repeating-linear-gradient(#2e8b57 0 44px,#2a8052 44px 88px);border:3px solid #ffffff55;margin:10px 0;overflow:hidden}
+.pitch:before{content:"";position:absolute;inset:8px;border:2px solid #ffffff88}.pitch:after{content:"";position:absolute;left:8px;right:8px;top:50%;border-top:2px solid #ffffff88}
+.pitch i{position:absolute;border:2px solid #ffffff88}.pitch .c{width:80px;height:80px;border-radius:50%;left:calc(50% - 40px);top:calc(50% - 40px)}.pitch .bx{left:25%;right:25%;height:64px}.pitch .t{top:8px}.pitch .b{bottom:8px}
+.slot{position:absolute;transform:translate(-50%,-50%);background:none;border:0;width:76px;text-align:center;color:#fff;padding:0;z-index:2}
+.dot{display:flex;width:44px;height:44px;border-radius:50%;margin:auto;align-items:center;justify-content:center;font-weight:800;color:#fff;border:3px solid #fff;font-size:14px;background-size:cover!important;background-position:center!important}
+.dot.x{border-color:#ff3b30;border-style:dashed}
+.nm{display:block;font-size:11px;font-weight:700;text-shadow:0 1px 2px #000;line-height:1.15;margin-top:2px}.nm small{display:block;font-weight:400;opacity:.9}
+</style>
+</head>
+<body>
+<header><h1>الأمل الرياضي <small>تحت 15</small></h1><span class="mut" id="cnt" style="color:#b9d3c4"></span></header>
+<main id="v"></main>
+<nav id="nav"></nav>
+<dialog id="dlg"></dialog>
+<script>
+const K='amal_u15_v1';
+let db;try{db=JSON.parse(localStorage.getItem(K))}catch(e){}
+db=db||{players:[],sessions:[],pen:[]};db.matches=db.matches||[];
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(db))}catch(e){alert('تعذّر الحفظ على هذا الجهاز')}};
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const age=b=>b?Math.floor((Date.now()-new Date(b))/31557600000):'';
+const P=id=>db.players.find(p=>p.id==id)||{name:'(محذوف)'};
+const tabs=[['pl','👥','اللاعبون'],['se','📝','الحصة'],['tm','⚽','الفريقان'],['mt','🏟️','المباراة'],['pn','🚩','العقوبات'],['mo','⚙️','المزيد']];
+let tab='pl',q='',sdate=today();
+const go=t=>{tab=t;render()};
+function render(){
+  $('#nav').innerHTML=tabs.map(t=>`<button class="${t[0]==tab?'on':''}" onclick="go('${t[0]}')"><b>${t[1]}</b>${t[2]}</button>`).join('');
+  $('#cnt').textContent=db.players.length+' لاعب';
+  $('#v').innerHTML=({pl:vPl,se:vSe,tm:vTm,mt:vMt,pn:vPn,mo:vMo})[tab]();
+}
+function open_(h){$('#dlg').innerHTML=h;$('#dlg').showModal()}
+const close_=()=>$('#dlg').close();
+
+/* ---------- ملف اللاعب ---------- */
+let onlyMiss=false,tmpPhoto='';
+const av=p=>p.photo?`<span class="av" style="background-image:url('${p.photo}')"></span>`:`<span class="av">${esc((p.name||'?')[0])}</span>`;
+function pic(f){if(!f)return;const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=128;const m=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,128,128);tmpPhoto=c.toDataURL('image/jpeg',.72);URL.revokeObjectURL(u);const v=$('#pv');v.style.backgroundImage=`url('${tmpPhoto}')`;v.textContent=''};im.src=u}
+function why(id,v){const r=ses().r[id];if(r){r.why=v.trim();save()}}
+const ab=r=>r.a||(r.p===false?'ex':'');
+function absn(id,m){const s=ses();const r=s.r[id]=s.r[id]||{};if(m){r.p=false;r.a=m}else{r.p=true;delete r.a}save();const y=scrollY;render();scrollTo(0,y)}
+function paidCard(){
+  const paid=db.players.filter(p=>(p.docs||{}).sub),un=db.players.filter(p=>!(p.docs||{}).sub);
+  return `<div class="card"><h2>💰 دفعوا الاشتراك (${paid.length} من ${db.players.length})</h2>`+(paid.length?paid.map(p=>`<div>✓ ${esc(p.name)}</div>`).join(''):'<span class="mut">لا أحد بعد</span>')+(un.length?`<div class="mut" style="margin-top:8px">لم يدفعوا (${un.length}): ${un.map(p=>esc(p.name)).join('، ')}</div>`:'')+'</div>';
+}
+const need=p=>p.kind=='new'?[['sub','الاشتراك'],['photo','الصور الشمسية'],['cert','شهادة الميلاد'],['blood','شهادة زمرة الدم']].concat(p.dlab?[['oth',p.dlab]]:[]):[['sub','الاشتراك']];
+const miss=p=>need(p).filter(([k])=>!(p.docs||{})[k]).map(x=>x[1]);
+const docSt=p=>{const m=miss(p),k=p.kind=='new'?'لاعب جديد':'لاعب قديم';return `<span class="tag" style="background:var(--bg);color:var(--ink);border:1px solid var(--line)">${k}</span> `+(m.length?`<span class="tag r">ينقص: ${m.map(esc).join('، ')}</span>`:'<span class="tag" style="background:var(--g2);color:#fff">✓ الملف كامل</span>')};
+const tg=()=>{$('#nw').style.display=$('#f9').value=='new'?'block':'none'};
+const cntOf=s=>s.cnt!=null?s.cnt:Object.values(s.r).filter(r=>r.p!==false).length;
+function docsCard(){
+  const l=db.players.filter(p=>miss(p).length);
+  return `<div class="card"><h2>📁 ملفات ناقصة (${l.length} من ${db.players.length})</h2>`+(l.length?l.map(p=>`<div style="margin-bottom:6px"><b>${esc(p.name)}</b><div class="mut">${miss(p).map(esc).join('، ')}</div></div>`).join(''):'<span class="mut">كل الملفات كاملة ✓</span>')+'</div>';
+}
+function sesCard(){
+  const l=db.sessions.filter(x=>x.cnt!=null||Object.keys(x.r).length).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,12);
+  return `<div class="card"><h2>🗓️ سجل الحصص والحضور</h2>`+(l.length?l.map(x=>`<div class="row sp"><span>${x.date}</span><span class="pill">${cntOf(x)} حاضر</span></div>`).join(''):'<span class="mut">لا حصص بعد</span>')+'</div>';
+}
+function setCnt(v){const s=ses();s.cnt=v===''?undefined:Math.max(0,+v);save();render()}
+
+/* ---------- اللاعبون ---------- */
+function vPl(){
+  const l=db.players.filter(p=>(!q||p.name.includes(q))&&(!onlyMiss||miss(p).length)).sort((a,b)=>a.name.localeCompare(b.name,'ar'));
+  return `<div class="row"><input placeholder="🔍 بحث بالاسم" value="${esc(q)}" oninput="q=this.value;render();$('input').focus()" style="flex:1"><button class="b" style="margin-bottom:8px" onclick="fPl()">+ لاعب</button></div><div style="margin-bottom:8px"><button class="b ${onlyMiss?'':'o'} s" onclick="onlyMiss=!onlyMiss;render()">📁 الملفات الناقصة فقط</button></div>`+
+  (l.length?l.map(p=>{const ph=(p.phone||'').replace(/\D/g,'');const w=ph.startsWith('0')?'213'+ph.slice(1):ph;return `<div class="card"><div class="row sp"><b class="row" style="gap:8px">${av(p)}${esc(p.name)}</b><span>${p.pos?`<span class="tag" style="background:var(--g2);color:#fff">${p.pos}</span> `:''}${p.blood?`<span class="tag">${esc(p.blood)}</span>`:''}</span></div>
+  <div class="mut">${p.birth?`${p.birth} · ${age(p.birth)} سنة`:'تاريخ الميلاد غير مسجل'}</div><div class="mut">📍 ${esc(p.addr)||'—'}</div><div class="mut">🏫 ${esc(p.sch)||'—'} · المدرسة الحرة: ${esc(p.free)||'—'}</div>${p.act?`<div class="mut">🎯 ${esc(p.act)}</div>`:''}<div style="margin-top:6px">${docSt(p)}</div>
+  <div class="row" style="margin-top:8px">${ph?`<a class="b" href="tel:${ph}">📞 ${esc(p.phone)}</a><a class="b" href="https://wa.me/${w}" target="_blank" rel="noopener">واتساب</a>`:'<span class="mut">لا هاتف</span>'}<span style="flex:1"></span><button class="b o s" onclick="fPl('${p.id}')">تعديل</button><button class="b d s" onclick="dPl('${p.id}')">حذف</button></div></div>`}).join(''):'<p class="mut" style="text-align:center;padding:30px">لا يوجد لاعبون بعد. اضغط «+ لاعب» للبدء.</p>');
+}
+function fPl(id){
+  const p=db.players.find(x=>x.id==id)||{};tmpPhoto=p.photo||'';
+  open_(`<h2>${id?'تعديل لاعب':'لاعب جديد'}</h2>
+  <div class="row" style="margin-bottom:8px"><div id="pv" class="av" style="width:64px;height:64px;${p.photo?`background-image:url('${p.photo}')`:''}">${p.photo?'':'👤'}</div><button class="b o s" onclick="$('#pf').click()">📷 صورة اللاعب</button><input type="file" id="pf" accept="image/*" hidden onchange="pic(this.files[0])"></div>
+  <label>الاسم واللقب</label><input id="f1" value="${esc(p.name)}">
+  <label>تاريخ الميلاد</label><input id="f2" type="date" value="${p.birth||''}">
+  <label>عنوان السكن</label><input id="f3" value="${esc(p.addr)}">
+  <label>المركز</label><select id="f6"><option value="">—</option>${POS.map(x=>`<option ${p.pos==x?'selected':''}>${x}</option>`).join('')}</select>
+  <label>زمرة الدم</label><select id="f4"><option value="">—</option>${['A+','A-','B+','B-','AB+','AB-','O+','O-'].map(b=>`<option ${p.blood==b?'selected':''}>${b}</option>`).join('')}</select>
+  <label>هاتف الولي</label><input id="f5" type="tel" value="${esc(p.phone)}">
+  <label>المدرسة الرسمية</label><input id="f7" value="${esc(p.sch)}">
+  <label>المدرسة الحرة</label><input id="f8" value="${esc(p.free)}">
+  <label>النشاطات الخارجية (كشافة، دروس دعم…)</label><input id="f11" value="${esc(p.act)}">
+  <label>نوع اللاعب</label><select id="f9" onchange="tg()"><option value="old" ${p.kind!='new'?'selected':''}>لاعب قديم</option><option value="new" ${p.kind=='new'?'selected':''}>لاعب جديد</option></select>
+  <div class="card" style="margin-bottom:8px"><b>ملف التسجيل (ما تم تسليمه)</b><div style="height:8px"></div>
+  <label class="ck"><input type="checkbox" id="c1" ${(p.docs||{}).sub?'checked':''}> الاشتراك مدفوع</label>
+  <div id="nw" style="display:${p.kind=='new'?'block':'none'}">
+  <label class="ck"><input type="checkbox" id="c2" ${(p.docs||{}).photo?'checked':''}> الصور الشمسية</label>
+  <label class="ck"><input type="checkbox" id="c3" ${(p.docs||{}).cert?'checked':''}> شهادة الميلاد</label>
+  <label class="ck"><input type="checkbox" id="c4" ${(p.docs||{}).blood?'checked':''}> شهادة زمرة الدم</label>
+  <label>وثيقة أخرى (اكتب اسمها إن وُجدت)</label><input id="f10" value="${esc(p.dlab)}">
+  <label class="ck"><input type="checkbox" id="c5" ${(p.docs||{}).oth?'checked':''}> تم تسليمها</label></div></div>
+  <div class="row"><button class="b" onclick="sPl('${id||''}')">حفظ</button><button class="b o" onclick="close_()">إلغاء</button></div>`);
+}
+function sPl(id){
+  const n=$('#f1').value.trim();if(!n)return alert('أدخل اسم اللاعب');
+  const o={name:n,birth:$('#f2').value,addr:$('#f3').value.trim(),blood:$('#f4').value,phone:$('#f5').value.trim(),pos:$('#f6').value,sch:$('#f7').value.trim(),free:$('#f8').value.trim(),kind:$('#f9').value,dlab:$('#f10').value.trim(),docs:{sub:$('#c1').checked,photo:$('#c2').checked,cert:$('#c3').checked,blood:$('#c4').checked,oth:$('#c5').checked},photo:tmpPhoto,act:$('#f11').value.trim()};
+  if(id)Object.assign(db.players.find(x=>x.id==id),o);else db.players.push({id:uid(),...o});
+  save();close_();render();
+}
+function dPl(id){if(confirm('حذف اللاعب مع كل تقييماته وعقوباته؟')){db.players=db.players.filter(p=>p.id!=id);db.sessions.forEach(s=>delete s.r[id]);db.pen=db.pen.filter(x=>x.pid!=id);save();render()}}
+
+/* ---------- الحصة ---------- */
+function ses(){let s=db.sessions.find(x=>x.date==sdate);if(!s){s={date:sdate,r:{}};db.sessions.push(s)}return s}
+function vSe(){
+  if(!db.players.length)return '<p class="mut" style="text-align:center;padding:30px">أضف اللاعبين أولًا.</p>';
+  const s=db.sessions.find(x=>x.date==sdate)||{r:{}};
+  const sel=(id,k,v,cls)=>`<div class="sel ${cls}">${[0,.5,1,1.5,2,2.5,3,3.5,4,4.5,5].map(n=>`<button class="${v===n?'on':''}" onclick="rate('${id}','${k}',${n})">${n}</button>`).join('')}</div>`;
+  return `<div class="card"><label>تاريخ الحصة</label><input type="date" value="${sdate}" onchange="sdate=this.value;render()" style="margin:0"></div>
+  <div class="card"><div class="row sp"><b>👥 عدد الحاضرين</b><span class="score">${cntOf(s)} / ${db.players.length}</span></div><label style="margin-top:8px">اكتب العدد يدويًا (اتركه فارغًا ليُحسب من التقييمات)</label><input type="number" min="0" inputmode="numeric" value="${s.cnt??''}" onchange="setCnt(this.value)" style="margin:0"></div>`+
+  db.players.slice().sort((a,b)=>a.name.localeCompare(b.name,'ar')).map(p=>{const r=s.r[p.id]||{};const pr=r.p!==false&&s.r[p.id];
+  return `<div class="card"><div class="row sp"><b class="row" style="gap:8px">${av(p)}${esc(p.name)}</b><div class="row" style="gap:4px"><button class="b s ${r.p===true?'':'o'}" onclick="absn('${p.id}','')">حاضر</button><button class="b s ${ab(r)=='ex'?'':'o'}" style="${ab(r)=='ex'?'background:var(--y);color:#3a2e00':''}" onclick="absn('${p.id}','ex')">غياب بعذر</button><button class="b s ${ab(r)=='un'?'d':'o'}" onclick="absn('${p.id}','un')">بدون عذر</button></div></div>
+  ${ab(r)=='ex'?`<input placeholder="اكتب عذر الغياب" value="${esc(r.why)}" onchange="why('${p.id}',this.value)" style="margin:8px 0 0">`:''}<div class="${r.p===false?'off':''}"><div class="mut" style="margin:6px 0 3px">الانضباط (من 5)</div>${sel(p.id,'d',r.d,'d')}<div class="mut" style="margin:6px 0 3px">اللعب (من 5)</div>${sel(p.id,'g',r.g,'')}</div></div>`}).join('')+
+  `<p class="mut" style="text-align:center">يُحفظ كل تغيير تلقائيًا · اللاعب غير المقيَّم لا يُحسب له تقييم لتلك الحصة</p>`;
+}
+function rate(id,k,v){const s=ses();const r=s.r[id]=s.r[id]||{};if(k=='p')r.p=!!v;else{r[k]=v;if(r.p===false){r.p=true;delete r.a}}save();const y=scrollY;render();scrollTo(0,y)}
+
+/* ---------- الفريقان ---------- */
+function stats(){
+  return db.players.map(p=>{let n=0,d=0,g=0,att=0,tot=0,un=0,ex=0;
+    db.sessions.forEach(s=>{const r=s.r[p.id];if(!r)return;tot++;if(r.p===false){ab(r)=='un'?un++:ex++;return}att++;if(r.d!=null&&r.g!=null){n++;d+=r.d;g+=r.g}});
+    const sessionsAll=db.sessions.filter(s=>Object.keys(s.r).length).length;
+    return {p,n,d:n?d/n:0,g:n?g/n:0,sc:(n?(d+g)/n:0)-un,un,ex,att,sessionsAll}
+  }).sort((a,b)=>b.sc-a.sc||b.att-a.att||a.p.name.localeCompare(b.p.name,'ar'));
+}
+const POS=['حارس','مدافع','وسط','مهاجم'],POSP=['الحراس','المدافعون','الوسط','المهاجمون'];
+let quota=[2,4,5,2];
+function pick(){
+  const st=stats(),A=[],used=new Set();
+  POS.forEach((ps,i)=>st.filter(x=>x.p.pos==ps).slice(0,quota[i]).forEach(x=>{A.push(x);used.add(x.p.id)}));
+  return {A,B:st.filter(x=>!used.has(x.p.id)),st};
+}
+const qs=(i,d)=>{quota[i]=Math.max(0,quota[i]+d);render()};
+function vTm(){
+  const {A,B,st}=pick();if(!st.length)return '<p class="mut" style="text-align:center;padding:30px">أضف اللاعبين وقيّم الحصص أولًا.</p>';
+  const nop=st.filter(x=>!x.p.pos).length;
+  const li=(x,c)=>`<div class="card ${c}"><div class="row sp"><b class="row" style="gap:8px">${av(x.p)}${esc(x.p.name)} ${x.p.pos?`<span class="tag">${x.p.pos}</span>`:''}</b><span class="score">${x.sc.toFixed(1)}</span></div><div class="mut">انضباط ${x.d.toFixed(1)} · لعب ${x.g.toFixed(1)} · حضور ${x.att}/${x.sessionsAll}${x.un?` · <span style="color:var(--r)">−${x.un} غياب بلا عذر</span>`:''}${x.ex?` · ${x.ex} غياب بعذر`:''}</div></div>`;
+  const tot=quota.reduce((a,b)=>a+b,0);
+  return `<div class="card"><b>تشكيلة الفريق A (${tot} لاعبًا)</b>${POS.map((ps,i)=>`<div class="row sp" style="margin-top:6px"><span>${POSP[i]} <span class="mut">(المتاح ${st.filter(x=>x.p.pos==ps).length})</span></span><div class="row"><button class="b o s" onclick="qs(${i},-1)">−</button><b>${quota[i]}</b><button class="b o s" onclick="qs(${i},1)">+</button></div></div>`).join('')}
+  <div class="mut" style="margin-top:8px">يُختار الأفضل في كل مركز بمعدل (الانضباط + اللعب) من 10، وعند التعادل الأكثر حضورًا. كل غياب بدون عذر ينقص 1 من الإجمالي، والغياب بعذر لا يؤثر.</div>${nop?`<div class="tag r" style="margin-top:8px;display:block">${nop} لاعب بلا مركز ولن يدخلوا الفريق A، حدّد مراكزهم</div>`:''}</div>
+  <h2>🟢 الفريق A (${A.length}/${tot})</h2>${POS.map((ps,i)=>{const g=A.filter(x=>x.p.pos==ps);return `<div class="mut" style="margin:8px 0 4px"><b>${POSP[i]}</b> ${g.length}/${quota[i]}${g.length<quota[i]?` · <span style="color:var(--r)">ينقص ${quota[i]-g.length}</span>`:''}</div>`+g.map(x=>li(x,'A')).join('')}).join('')}
+  <h2>🟡 الفريق B (${B.length})</h2>${B.map(x=>li(x,'B')).join('')||'<p class="mut">لا يوجد</p>'}
+  <button class="b" onclick="shareT()">📤 مشاركة التشكيلة (واتساب)</button>`;
+}
+function shareT(){
+  const {A,B}=pick();
+  const t='⚽ الأمل الرياضي تحت 15\n\n🟢 الفريق A:\n'+POS.map((ps,i)=>{const g=A.filter(x=>x.p.pos==ps);return g.length?`${POSP[i]}:\n`+g.map(x=>'• '+x.p.name).join('\n'):''}).filter(Boolean).join('\n')+'\n\n🟡 الفريق B:\n'+B.map(x=>'• '+x.p.name+(x.p.pos?` (${x.p.pos})`:'')).join('\n');
+  window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');
+}
+
+/* ---------- المباراة ---------- */
+const PC={'حارس':'#d9a400','مدافع':'#3b82c4','وسط':'#1f9d6a','مهاجم':'#d1453b'};
+const D4=[['مدافع',14,70],['مدافع',38,73],['مدافع',62,73],['مدافع',86,70]],GK=['حارس',50,90];
+const FM={'4-4-2':[GK,...D4,['وسط',14,47],['وسط',38,50],['وسط',62,50],['وسط',86,47],['مهاجم',37,20],['مهاجم',63,20]],
+'4-3-3':[GK,...D4,['وسط',27,50],['وسط',50,53],['وسط',73,50],['مهاجم',18,22],['مهاجم',50,16],['مهاجم',82,22]],
+'3-5-2':[GK,['مدافع',24,72],['مدافع',50,75],['مدافع',76,72],['وسط',9,48],['وسط',30,52],['وسط',50,46],['وسط',70,52],['وسط',91,48],['مهاجم',37,20],['مهاجم',63,20]],
+'4-2-3-1':[GK,...D4,['وسط',36,58],['وسط',64,58],['وسط',18,38],['وسط',50,35],['وسط',82,38],['مهاجم',50,16]]};
+const ln=(ps,k,y)=>Array.from({length:k},(_,i)=>[ps,Math.round((i+1)*100/(k+1)),y]);
+const SZ={6:['2-2-1','2-1-2','3-1-1'],7:['2-3-1','3-2-1','2-2-2','3-1-2'],8:['3-3-1','3-2-2','2-4-1','4-2-1'],9:['3-3-2','3-4-1','4-3-1'],10:['4-3-2','3-4-2','4-4-1']};
+Object.entries(SZ).forEach(([n,fs])=>fs.forEach(f=>{const[d,m,a]=f.split('-').map(Number);FM[n+':'+f]=[GK,...ln('مدافع',d,72),...ln('وسط',m,48),...ln('مهاجم',a,22)]}));
+const fl=k=>k.includes(':')?k.split(':')[0]+' لاعبين · '+k.split(':')[1]:'11 لاعبًا · '+k;
+const fOpts=cur=>{const g={};Object.keys(FM).forEach(k=>{const n=k.includes(':')?k.split(':')[0]:'11';(g[n]=g[n]||[]).push(k)});return Object.keys(g).sort((a,b)=>a-b).map(n=>`<optgroup label="${n==11?'11 لاعبًا':n+' لاعبين ('+(n-1)+' + حارس)'}">${g[n].map(k=>`<option value="${k}" ${k==cur?'selected':''}>${k.includes(':')?k.split(':')[1]:k}</option>`).join('')}</optgroup>`).join('')};
+let mid=null;
+const MM=()=>db.matches.find(x=>x.id==mid);
+const resT=m=>m.us==null||m.them==null?'<span class="tag" style="background:var(--bg);color:var(--ink);border:1px solid var(--line)">قادمة</span>':`<span class="tag ${m.us<m.them?'r':''}" ${m.us>m.them?'style="background:var(--g2);color:#fff"':''}>${m.us} : ${m.them} ${m.us>m.them?'فوز':m.us<m.them?'خسارة':'تعادل'}</span>`;
+function vMt(){
+  if(mid&&MM())return vMd();mid=null;
+  const l=db.matches.slice().sort((a,b)=>b.date.localeCompare(a.date)),pl=l.filter(m=>m.us!=null&&m.them!=null);
+  const w=pl.filter(m=>m.us>m.them).length,d=pl.filter(m=>m.us==m.them).length;
+  return `<button class="b" style="margin-bottom:10px" onclick="newM()">+ مباراة جديدة</button>`+
+  (pl.length?`<div class="card"><b>الحصيلة (${pl.length} مباراة)</b><div class="mut" style="margin-top:4px">فوز ${w} · تعادل ${d} · خسارة ${pl.length-w-d} · أهداف لنا ${pl.reduce((a,m)=>a+m.us,0)} · علينا ${pl.reduce((a,m)=>a+m.them,0)}</div></div>`:'')+
+  (l.length?l.map(m=>`<div class="card" onclick="mid='${m.id}';render()"><div class="row sp"><b>ضد ${esc(m.opp)||'—'}</b>${resT(m)}</div><div class="mut">${m.date} · ${fl(m.form)} · ${m.squad.length} معنيون</div></div>`).join(''):'<p class="mut" style="text-align:center;padding:30px">لا مباريات بعد. اضغط «+ مباراة جديدة» للاستعداد.</p>');
+}
+function newM(){const m={id:uid(),date:today(),opp:'',form:'4-4-2',squad:[],slots:[],us:null,them:null};db.matches.push(m);mid=m.id;save();render()}
+function setM(k,v,r){MM()[k]=v;save();if(r)render()}
+function keep(f){const y=scrollY;f();render();scrollTo(0,y)}
+function vMd(){
+  const m=MM(),sl=FM[m.form],ids=new Set(m.squad);
+  const bench=m.squad.filter(i=>!m.slots.includes(i)).map(i=>db.players.find(p=>p.id==i)).filter(Boolean);
+  return `<button class="b o s" onclick="mid=null;render()" style="margin-bottom:8px">← المباريات</button>
+  <div class="card"><label>الخصم</label><input value="${esc(m.opp)}" onchange="setM('opp',this.value.trim())"><label>التاريخ</label><input type="date" value="${m.date}" onchange="setM('date',this.value)"><label>الملعب والخطة (من 6 إلى 11 لاعبًا)</label><select onchange="chF(this.value)" style="margin:0">${fOpts(m.form)}</select></div>
+  <div class="card"><div class="row sp"><b>اللاعبون المعنيون (${m.squad.length})</b><span class="row"><button class="b o s" onclick="sqA()">الفريق A</button><button class="b o s" onclick="keep(()=>{MM().squad=[];MM().slots=[];save()})">مسح</button></span></div>
+  <div style="margin-top:8px">${db.players.slice().sort((a,b)=>a.name.localeCompare(b.name,'ar')).map(p=>`<label class="ck"><input type="checkbox" ${ids.has(p.id)?'checked':''} onchange="tgSq('${p.id}')">${esc(p.name)} ${p.pos?`<span class="tag">${p.pos}</span>`:''}</label>`).join('')||'<span class="mut">أضف اللاعبين أولًا</span>'}</div></div>
+  <div class="row sp"><b>🏟️ التشكيلة</b><span class="row"><button class="b s" onclick="autoM()">⚡ تعبئة تلقائية</button><button class="b o s" onclick="keep(()=>{MM().slots=[];save()})">تفريغ</button></span></div>
+  <div class="pitch"><i class="c"></i><i class="bx t"></i><i class="bx b"></i>${sl.map((s,i)=>{const p=db.players.find(x=>x.id==m.slots[i]);const x=p&&p.pos&&p.pos!=s[0];return `<button class="slot" style="left:${s[1]}%;top:${s[2]}%" onclick="slotM(${i})"><span class="dot ${x?'x':''}" style="background:${p&&p.photo?`url('${p.photo}')`:PC[s[0]]}">${p?(p.photo?'':esc(p.name[0])):'+'}</span><span class="nm">${p?esc(p.name):''}<small>${s[0]}</small></span></button>`}).join('')}</div>
+  <div class="mut">الحلقة الحمراء المتقطعة = لاعب خارج مركزه الأصلي. اضغط أي مركز لاختيار اللاعب.</div>
+  <div class="card" style="margin-top:8px"><b>الاحتياط (${bench.length})</b><div class="mut">${bench.map(p=>esc(p.name)+(p.pos?` (${p.pos})`:'')).join('، ')||'—'}</div></div>
+  <div class="card"><b>النتيجة</b><div class="row" style="margin-top:8px"><div style="flex:1"><label>نحن</label><input type="number" min="0" inputmode="numeric" value="${m.us??''}" onchange="setM('us',this.value===''?null:+this.value)" style="margin:0"></div><div style="flex:1"><label>الخصم</label><input type="number" min="0" inputmode="numeric" value="${m.them??''}" onchange="setM('them',this.value===''?null:+this.value)" style="margin:0"></div></div></div>
+  <button class="b d" onclick="if(confirm('حذف هذه المباراة؟')){db.matches=db.matches.filter(x=>x.id!=mid);mid=null;save();render()}">حذف المباراة</button>`;
+}
+function chF(f){const m=MM();if(m.slots.some(Boolean)&&!confirm('تغيير الخطة يفرغ التشكيلة الحالية. متابعة؟')){render();return}m.form=f;m.slots=[];save();render()}
+function sqA(){keep(()=>{MM().squad=pick().A.map(x=>x.p.id);save()})}
+function tgSq(id){keep(()=>{const m=MM(),i=m.squad.indexOf(id);if(i<0)m.squad.push(id);else{m.squad.splice(i,1);m.slots=m.slots.map(x=>x==id?'':x)}save()})}
+function autoM(){keep(()=>{const m=MM(),st=stats().filter(x=>m.squad.includes(x.p.id)),u=new Set();m.slots=FM[m.form].map(s=>{const c=st.find(x=>!u.has(x.p.id)&&x.p.pos==s[0]);if(c){u.add(c.p.id);return c.p.id}return ''});save()})}
+function slotM(i){
+  const m=MM();if(!m.squad.length)return alert('اختر اللاعبين المعنيين أولًا');
+  const o=m.squad.filter(id=>m.slots[i]==id||!m.slots.includes(id)).map(id=>db.players.find(p=>p.id==id)).filter(Boolean);
+  open_(`<h2>مركز ${FM[m.form][i][0]}</h2><select id="sl"><option value="">— فارغ —</option>${o.map(p=>`<option value="${p.id}" ${m.slots[i]==p.id?'selected':''}>${esc(p.name)}${p.pos?' ('+p.pos+')':''}</option>`).join('')}</select><div class="row"><button class="b" onclick="keep(()=>{MM().slots[${i}]=$('#sl').value;save();close_()})">حفظ</button><button class="b o" onclick="close_()">إلغاء</button></div>`);
+}
+
+/* ---------- العقوبات ---------- */
+const types=['إنذار شفوي','تمارين إضافية','حرمان من مباراة','حرمان من حصة','تنظيف العتاد','استدعاء الولي','أخرى'];
+function vPn(){
+  const l=db.pen.slice().sort((a,b)=>b.date.localeCompare(a.date));
+  return `<button class="b" style="margin-bottom:10px" onclick="fPn()">+ تدوين عقوبة</button>`+
+  (l.length?l.map(x=>`<div class="card"><div class="row sp"><b>${esc(P(x.pid).name)}</b><span class="tag r">${esc(x.type)}</span></div><div class="mut">${x.date}</div>${x.note?`<div>${esc(x.note)}</div>`:''}<div style="margin-top:6px"><button class="b o s" onclick="dPn('${x.id}')">حذف</button></div></div>`).join(''):'<p class="mut" style="text-align:center;padding:30px">لا توجد عقوبات مسجلة.</p>');
+}
+function fPn(){
+  if(!db.players.length)return alert('أضف اللاعبين أولًا');
+  open_(`<h2>عقوبة جديدة</h2><label>اللاعب</label><select id="g1">${db.players.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select>
+  <label>التاريخ</label><input id="g2" type="date" value="${today()}"><label>العقوبة</label><select id="g3">${types.map(t=>`<option>${t}</option>`).join('')}</select>
+  <label>السبب / ملاحظة</label><textarea id="g4" rows="3"></textarea><div class="row"><button class="b" onclick="sPn()">حفظ</button><button class="b o" onclick="close_()">إلغاء</button></div>`);
+}
+function sPn(){db.pen.push({id:uid(),pid:$('#g1').value,date:$('#g2').value,type:$('#g3').value,note:$('#g4').value.trim()});save();close_();render()}
+function dPn(id){if(confirm('حذف هذه العقوبة؟')){db.pen=db.pen.filter(x=>x.id!=id);save();render()}}
+
+/* ---------- المزيد ---------- */
+function vMo(){
+  const m=new Date().getMonth(),bd=db.players.filter(p=>p.birth&&new Date(p.birth).getMonth()==m);
+  const st=stats().filter(x=>x.sessionsAll),pc={};db.pen.forEach(x=>pc[x.pid]=(pc[x.pid]||0)+1);
+  const top=Object.entries(pc).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const bl={};db.players.forEach(p=>{if(p.blood)bl[p.blood]=(bl[p.blood]||0)+1});
+  return paidCard()+docsCard()+sesCard()+`<div class="card"><h2>🎂 أعياد ميلاد هذا الشهر</h2>${bd.length?bd.map(p=>`<div>${esc(p.name)} — ${new Date(p.birth).getDate()}/${m+1}</div>`).join(''):'<span class="mut">لا أحد</span>'}</div>
+  <div class="card"><h2>📊 الأكثر حضورًا</h2>${st.length?st.slice().sort((a,b)=>b.att-a.att).slice(0,5).map(x=>`<div class="row sp"><span>${esc(x.p.name)}</span><span class="pill">${x.att}/${x.sessionsAll}</span></div>`).join(''):'<span class="mut">لا حصص بعد</span>'}</div>
+  <div class="card"><h2>🚩 الأكثر عقوبات</h2>${top.length?top.map(([i,c])=>`<div class="row sp"><span>${esc(P(i).name)}</span><span class="pill">${c}</span></div>`).join(''):'<span class="mut">لا عقوبات</span>'}</div>
+  <div class="card"><h2>🩸 زمر الدم</h2>${Object.keys(bl).length?Object.entries(bl).map(([k,v])=>`<span class="tag" style="margin-inline-end:6px">${k}: ${v}</span>`).join(''):'<span class="mut">—</span>'}</div>
+  <div class="card"><h2>💾 النسخ الاحتياطي</h2><p class="mut" style="margin-bottom:8px">البيانات محفوظة على هذا الهاتف فقط. صدّر نسخة بانتظام، واستوردها لنقل البيانات إلى جهاز آخر.</p>
+  <div class="row"><button class="b" onclick="exp()">تصدير</button><button class="b o" onclick="$('#imp').click()">استيراد</button><button class="b o" onclick="expCsv()">قائمة اللاعبين CSV</button></div><input type="file" id="imp" accept=".json" hidden onchange="imp(this.files[0])"></div>`;
+}
+function dl(name,txt,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click()}
+const exp=()=>dl('amal-u15-'+today()+'.json',JSON.stringify(db),'application/json');
+const expCsv=()=>dl('players.csv','\ufeffالاسم,الميلاد,العنوان,الزمرة,هاتف الولي\n'+db.players.map(p=>[p.name,p.birth,p.addr,p.blood,p.phone].map(v=>`"${(v||'').replace(/"/g,'""')}"`).join(',')).join('\n'),'text/csv');
+function imp(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.players||!d.sessions||!d.pen)throw 0;if(confirm('سيُستبدل كل ما هو موجود الآن بالنسخة المستوردة. متابعة؟')){db=d;db.matches=db.matches||[];save();render()}}catch(e){alert('ملف غير صالح')}};r.readAsText(f)}
+
+render();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
